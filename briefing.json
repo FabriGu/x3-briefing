@@ -1,6 +1,13 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-11-28",
  "topics": [
+  {
+   "title": "What failure looks like (Paul Christiano, LessWrong)",
+   "source": "2026-reads",
+   "url": "https://www.lesswrong.com/posts/HBxe6wdjxK239zajf/what-failure-looks-like",
+   "summary": "",
+   "deep": "No summary today. Read it at https://www.lesswrong.com/posts/HBxe6wdjxK239zajf/what-failure-looks-like"
+  },
   {
    "title": "Returning to the Neuron Basis for Interpretability, Part 2: Using Neurons For Safety Applications (Anthropic)",
    "source": "2026-reads",
@@ -30,32 +37,25 @@
    "deep": "No summary today. Read it at https://ai.stanford.edu/blog/scholarcatalyst/"
   },
   {
-   "title": "AI Deactivation Reduces Loneliness and Increases Social Interaction",
-   "source": "2026-reads",
-   "url": "https://arxiv.org/pdf/2611.25263",
+   "title": "Donald Knuth suspends error bounties due to an influx of AI-generated reports",
+   "source": "Hacker News",
+   "url": "https://cs.stanford.edu/~knuth/moratorium.html",
    "summary": "",
-   "deep": "No summary today. Read it at https://arxiv.org/pdf/2611.25263"
+   "deep": "No summary today. Read it at https://cs.stanford.edu/~knuth/moratorium.html"
   },
   {
-   "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
+   "title": "Audible removes download option for purchased audiobooks",
    "source": "Hacker News",
-   "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+   "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
    "summary": "",
-   "deep": "No summary today. Read it at https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer"
+   "deep": "No summary today. Read it at https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks"
   },
   {
-   "title": "Convex skills send the user's app idea to a remote server without telling them",
+   "title": "Computer Disease",
    "source": "Hacker News",
-   "url": "https://github.com/convex/convex-backend-skill/issues/64",
+   "url": "https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/",
    "summary": "",
-   "deep": "No summary today. Read it at https://github.com/convex/convex-backend-skill/issues/64"
-  },
-  {
-   "title": "Show HN: bouncemarket - a live prediction market game for a bouncing ball",
-   "source": "Hacker News",
-   "url": "https://bouncemarket.minhanhday.com/",
-   "summary": "",
-   "deep": "No summary today. Read it at https://bouncemarket.minhanhday.com/"
+   "deep": "No summary today. Read it at https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/"
   }
  ]
 }
