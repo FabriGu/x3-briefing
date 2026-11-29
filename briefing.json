@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "topics": [
   {
    "title": "What failure looks like (Paul Christiano, LessWrong)",
@@ -37,25 +37,25 @@
    "deep": "No summary today. Read it at https://ai.stanford.edu/blog/scholarcatalyst/"
   },
   {
-   "title": "Donald Knuth suspends error bounties due to an influx of AI-generated reports",
+   "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
    "source": "Hacker News",
-   "url": "https://cs.stanford.edu/~knuth/moratorium.html",
+   "url": "https://arxiv.org/abs/2611.27425",
    "summary": "",
-   "deep": "No summary today. Read it at https://cs.stanford.edu/~knuth/moratorium.html"
+   "deep": "No summary today. Read it at https://arxiv.org/abs/2611.27425"
   },
   {
-   "title": "Audible removes download option for purchased audiobooks",
+   "title": "If you want failover to work well, use it often",
    "source": "Hacker News",
-   "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+   "url": "https://bencane.com/posts/2026-11-25-failover-often/",
    "summary": "",
-   "deep": "No summary today. Read it at https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks"
+   "deep": "No summary today. Read it at https://bencane.com/posts/2026-11-25-failover-often/"
   },
   {
-   "title": "Computer Disease",
+   "title": "Microplastics in Household Dust",
    "source": "Hacker News",
-   "url": "https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/",
+   "url": "https://idw-online.de/en/news881452",
    "summary": "",
-   "deep": "No summary today. Read it at https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/"
+   "deep": "No summary today. Read it at https://idw-online.de/en/news881452"
   }
  ]
 }
