@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "topics": [
   {
    "title": "What failure looks like (Paul Christiano, LessWrong)",
@@ -37,25 +37,25 @@
    "deep": "No summary today. Read it at https://ai.stanford.edu/blog/scholarcatalyst/"
   },
   {
-   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+   "title": "Cloudflare will be fully post-quantum in 2027",
    "source": "Hacker News",
-   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
    "summary": "",
-   "deep": "No summary today. Read it at https://www.aboutamazon.com/amazon-ergo"
+   "deep": "No summary today. Read it at https://blog.cloudflare.com/project-quantum-leap/"
   },
   {
-   "title": "TinyGo 0.45.0 Released",
+   "title": "Anatomy of an AI Kill Chain",
    "source": "Hacker News",
-   "url": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0",
+   "url": "https://ai-killchain.airwars.org",
    "summary": "",
-   "deep": "No summary today. Read it at https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0"
+   "deep": "No summary today. Read it at https://ai-killchain.airwars.org"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from image models",
+   "title": "NSA advises immediate transition to post-quantum cryptography",
    "source": "Hacker News",
-   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
    "summary": "",
-   "deep": "No summary today. Read it at https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+   "deep": "No summary today. Read it at https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
   }
  ]
 }
