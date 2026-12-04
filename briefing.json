@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "topics": [
   {
    "title": "What failure looks like (Paul Christiano, LessWrong)",
@@ -37,25 +37,25 @@
    "deep": "No summary today. Read it at https://ai.stanford.edu/blog/scholarcatalyst/"
   },
   {
-   "title": "Cloudflare will be fully post-quantum in 2027",
+   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
    "source": "Hacker News",
-   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "url": "https://an.dywa.ng/ecc.html",
    "summary": "",
-   "deep": "No summary today. Read it at https://blog.cloudflare.com/project-quantum-leap/"
+   "deep": "No summary today. Read it at https://an.dywa.ng/ecc.html"
   },
   {
-   "title": "Anatomy of an AI Kill Chain",
+   "title": "Claude still falls for old jailbreak exploits",
    "source": "Hacker News",
-   "url": "https://ai-killchain.airwars.org",
+   "url": "https://spectrum.ieee.org/anthropic-ipo-security",
    "summary": "",
-   "deep": "No summary today. Read it at https://ai-killchain.airwars.org"
+   "deep": "No summary today. Read it at https://spectrum.ieee.org/anthropic-ipo-security"
   },
   {
-   "title": "NSA advises immediate transition to post-quantum cryptography",
+   "title": "Rare books destroyed in freakish truck crash, upending Oakland man's future",
    "source": "Hacker News",
-   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "url": "https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/",
    "summary": "",
-   "deep": "No summary today. Read it at https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+   "deep": "No summary today. Read it at https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/"
   }
  ]
 }
