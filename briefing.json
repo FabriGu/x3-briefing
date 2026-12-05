@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "topics": [
   {
    "title": "What failure looks like (Paul Christiano, LessWrong)",
@@ -37,25 +37,25 @@
    "deep": "No summary today. Read it at https://ai.stanford.edu/blog/scholarcatalyst/"
   },
   {
-   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
    "source": "Hacker News",
-   "url": "https://an.dywa.ng/ecc.html",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
    "summary": "",
-   "deep": "No summary today. Read it at https://an.dywa.ng/ecc.html"
+   "deep": "No summary today. Read it at https://www.anthropic.com/news/joint-statement-cryptography"
   },
   {
-   "title": "Claude still falls for old jailbreak exploits",
+   "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
    "source": "Hacker News",
-   "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+   "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
    "summary": "",
-   "deep": "No summary today. Read it at https://spectrum.ieee.org/anthropic-ipo-security"
+   "deep": "No summary today. Read it at https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
   },
   {
-   "title": "Rare books destroyed in freakish truck crash, upending Oakland man's future",
+   "title": "Mistral Vibe: The coding agent for chonky codebases",
    "source": "Hacker News",
-   "url": "https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/",
+   "url": "https://mistral.ai/products/vibe/",
    "summary": "",
-   "deep": "No summary today. Read it at https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/"
+   "deep": "No summary today. Read it at https://mistral.ai/products/vibe/"
   }
  ]
 }
