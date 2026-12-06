@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "topics": [
   {
    "title": "What failure looks like (Paul Christiano, LessWrong)",
@@ -37,25 +37,25 @@
    "deep": "No summary today. Read it at https://ai.stanford.edu/blog/scholarcatalyst/"
   },
   {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
    "source": "Hacker News",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "summary": "",
-   "deep": "No summary today. Read it at https://www.anthropic.com/news/joint-statement-cryptography"
+   "deep": "No summary today. Read it at https://hy.tencent.ai/research/hymath?langVersion=en"
   },
   {
-   "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+   "title": "Cracking the cryptogram in a Zurich law firm's window",
    "source": "Hacker News",
-   "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+   "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
    "summary": "",
-   "deep": "No summary today. Read it at https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+   "deep": "No summary today. Read it at https://www.dogatekin.com/blog/zurich-cryptogram/"
   },
   {
-   "title": "Mistral Vibe: The coding agent for chonky codebases",
+   "title": "How fast can *you* break an elliptic curve?",
    "source": "Hacker News",
-   "url": "https://mistral.ai/products/vibe/",
+   "url": "https://ecdlp.live/",
    "summary": "",
-   "deep": "No summary today. Read it at https://mistral.ai/products/vibe/"
+   "deep": "No summary today. Read it at https://ecdlp.live/"
   }
  ]
 }
