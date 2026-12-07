@@ -1,6 +1,27 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "topics": [
+  {
+   "title": "Interpretability team priorities update (Anthropic, Jack Lindsey)",
+   "source": "2026-reads",
+   "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+   "summary": "",
+   "deep": "No summary today. Read it at https://transformer-circuits.pub/2026/priorities-update/index.html"
+  },
+  {
+   "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+   "source": "2026-reads",
+   "url": "https://hongyang-du.github.io/code_as_pixels/",
+   "summary": "",
+   "deep": "No summary today. Read it at https://hongyang-du.github.io/code_as_pixels/"
+  },
+  {
+   "title": "PenGPT: A Generative Transformer for Handwriting and Sketches (Sam Greydanus)",
+   "source": "2026-reads",
+   "url": "https://greydanus.github.io/2026/11/12/pengpt/",
+   "summary": "",
+   "deep": "No summary today. Read it at https://greydanus.github.io/2026/11/12/pengpt/"
+  },
   {
    "title": "What failure looks like (Paul Christiano, LessWrong)",
    "source": "2026-reads",
@@ -16,46 +37,25 @@
    "deep": "No summary today. Read it at https://alignment.anthropic.com/2026/neuron-basis-applications/"
   },
   {
-   "title": "Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections (Anthropic)",
-   "source": "2026-reads",
-   "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
-   "summary": "",
-   "deep": "No summary today. Read it at https://alignment.anthropic.com/2026/neuron-basis-theory/"
-  },
-  {
-   "title": "WSP-Gym: an open model trained to repair networks (emeraldant)",
-   "source": "2026-reads",
-   "url": "https://emeraldant.github.io/WSP-Gym/",
-   "summary": "",
-   "deep": "No summary today. Read it at https://emeraldant.github.io/WSP-Gym/"
-  },
-  {
-   "title": "Research Intuition as a Retrieval Task (ScholarCatalyst, Stanford SAIL)",
-   "source": "2026-reads",
-   "url": "https://ai.stanford.edu/blog/scholarcatalyst/",
-   "summary": "",
-   "deep": "No summary today. Read it at https://ai.stanford.edu/blog/scholarcatalyst/"
-  },
-  {
-   "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
+   "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
    "source": "Hacker News",
-   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
    "summary": "",
-   "deep": "No summary today. Read it at https://hy.tencent.ai/research/hymath?langVersion=en"
+   "deep": "No summary today. Read it at https://www.openwall.com/lists/oss-security/2026/12/07/3"
   },
   {
-   "title": "Cracking the cryptogram in a Zurich law firm's window",
+   "title": "21-Year-Old Linux Kernel Flaw Enables Firewall Bypass via Crafted IPv6 Packets",
    "source": "Hacker News",
-   "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+   "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
    "summary": "",
-   "deep": "No summary today. Read it at https://www.dogatekin.com/blog/zurich-cryptogram/"
+   "deep": "No summary today. Read it at https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
   },
   {
-   "title": "How fast can *you* break an elliptic curve?",
+   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
    "source": "Hacker News",
-   "url": "https://ecdlp.live/",
+   "url": "https://cohere.com/blog/transcribe-2",
    "summary": "",
-   "deep": "No summary today. Read it at https://ecdlp.live/"
+   "deep": "No summary today. Read it at https://cohere.com/blog/transcribe-2"
   }
  ]
 }
