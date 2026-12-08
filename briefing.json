@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "topics": [
   {
    "title": "Interpretability team priorities update (Anthropic, Jack Lindsey)",
@@ -37,25 +37,25 @@
    "deep": "No summary today. Read it at https://alignment.anthropic.com/2026/neuron-basis-applications/"
   },
   {
-   "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+   "title": "After the Lead Detonation in Iowa",
    "source": "Hacker News",
-   "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+   "url": "https://www.science.org/content/blog-post/after-lead-detonation-iowa",
    "summary": "",
-   "deep": "No summary today. Read it at https://www.openwall.com/lists/oss-security/2026/12/07/3"
+   "deep": "No summary today. Read it at https://www.science.org/content/blog-post/after-lead-detonation-iowa"
   },
   {
-   "title": "21-Year-Old Linux Kernel Flaw Enables Firewall Bypass via Crafted IPv6 Packets",
+   "title": "Nano Banana 3",
    "source": "Hacker News",
-   "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
    "summary": "",
-   "deep": "No summary today. Read it at https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
+   "deep": "No summary today. Read it at https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
   },
   {
-   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+   "title": "Vega",
    "source": "Hacker News",
-   "url": "https://cohere.com/blog/transcribe-2",
+   "url": "https://www.nianticspatial.com/blog/vega",
    "summary": "",
-   "deep": "No summary today. Read it at https://cohere.com/blog/transcribe-2"
+   "deep": "No summary today. Read it at https://www.nianticspatial.com/blog/vega"
   }
  ]
 }
