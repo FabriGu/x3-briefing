@@ -23,8 +23,11 @@ Full end-to-end verify command: see PLAN.md. Plan/progress: PLAN.md, PROGRESS.md
 ## Gotchas
 - AVOID "the run succeeded, so it worked": from Oct to Dec 2026 a GitHub Action with no API key
   went green daily while committing title-only briefings. Check that summaries are non-empty.
-  The all-failed guard in `main()` exists for this.
+  The guard in `main()` (under half summarized = keep yesterday's file) exists for this.
 - AVOID running Claude with tools here: article text is untrusted input. Keep `--tools ""`.
+- `http_get` refuses non-public addresses, on redirects too (`check_public`): this runs on a home
+  Mac, and a link to localhost or the LAN would otherwise be summarized and published.
+- `run.sh` publishes only when the checkout equals `origin/main`, and commits `briefing.json` alone.
 - `claude_llm` strips `ANTHROPIC_API_KEY` from the child env so a stray key never bills the API.
 - raw.githubusercontent.com caches about 5 minutes; x3-link caches 1 hour.
 - launchd log: `~/Library/Logs/x3-briefing.log`. Agent label: `work.guccione.x3-briefing`.

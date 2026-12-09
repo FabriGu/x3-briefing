@@ -27,6 +27,6 @@ python3 -m unittest test_briefing -v          # stdlib only, no Claude call
 python3 briefing.py --dry-run --out /tmp/b.json   # live sources, placeholder text
 python3 briefing.py --out /tmp/b.json             # real summaries, nothing published
 ```
-A failed link or Claude call leaves a title-only topic. If every Claude call
-fails (logged out, quota used up), the run exits non-zero and yesterday's
-`briefing.json` stays.
+A failed link or Claude call leaves a title-only topic. If fewer than half
+the topics get a summary (logged out, quota used up), the run exits non-zero
+and yesterday's `briefing.json` stays.

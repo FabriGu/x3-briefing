@@ -34,8 +34,8 @@ Goal: a briefing with real summaries reaches the X3 e-ink screen, and repeats da
 2. `claude_llm()` shells out to `claude -p` (stdlib `subprocess`), one call per topic,
    model alias `sonnet`, no tools, no MCP, no settings, no session files.
    The `anthropic` SDK path is deleted, not kept as a second backend.
-3. If every LLM call fails, exit non-zero and keep the previous `briefing.json`.
-   One failed topic still degrades to title-only as today.
+3. If fewer than half the topics get a summary, exit non-zero and keep the previous
+   `briefing.json`. A single failed topic still degrades to title-only as today.
 4. The Action stops generating: no schedule, no commit step. It runs the unit tests on push only.
 5. `run.sh` does: `git pull --ff-only`, generate, commit `briefing.json`, `git push`.
    launchd agent `work.guccione.x3-briefing` runs it at 06:30 local, logging to `~/Library/Logs/x3-briefing.log`.

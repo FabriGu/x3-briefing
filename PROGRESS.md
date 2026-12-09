@@ -9,7 +9,7 @@ See PLAN.md. Gate: nothing below step 0 starts until the orchestrator releases t
 - [x] 4. Workflow: tests on push only
 - [x] 5. README + CLAUDE.md
 - [x] 6. Local real run to a scratch file, read two deep-dives (8/8 summarized, 71 s, 2026-12-09)
-- [ ] 7. review-adversarial pass, fix valid findings
+- [x] 7. review-adversarial pass (codex), 9 findings, all addressed; third real run 8/8 (2026-12-09)
 - [ ] 8. Merge to main, ask before first push
 - [ ] 9. Push + `./run.sh` by hand: first real briefing.json on GitHub
 - [ ] 10. Install launchd agent, kickstart once, check log
