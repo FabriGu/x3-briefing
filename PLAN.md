@@ -38,7 +38,7 @@ Goal: a briefing with real summaries reaches the X3 e-ink screen, and repeats da
    One failed topic still degrades to title-only as today.
 4. The Action stops generating: no schedule, no commit step. It runs the unit tests on push only.
 5. `run.sh` does: `git pull --ff-only`, generate, commit `briefing.json`, `git push`.
-   launchd agent `work.guccione.x3-briefing` runs it at 06:30 local, logging to `logs/` (gitignored).
+   launchd agent `work.guccione.x3-briefing` runs it at 06:30 local, logging to `~/Library/Logs/x3-briefing.log`.
 6. Code work happens on branch `feat/launchd-claude`, merged to `main` after review.
 
 ## Steps
@@ -47,7 +47,7 @@ Goal: a briefing with real summaries reaches the X3 e-ink screen, and repeats da
 2. `briefing.py`: replace `claude_llm` with the `claude -p` subprocess version; add the
    all-failed guard; one test for each (fake subprocess output; all-failed keeps the file).
 3. `run.sh` + `launchd/work.guccione.x3-briefing.plist` (PATH includes `/opt/homebrew/bin`).
-4. `.github/workflows/daily.yml`: tests on push only.
+4. `.github/workflows/daily.yml` -> `test.yml`: tests on push only.
 5. README rewrite for the new setup; add `CLAUDE.md` (purpose, status, run + verify, gotchas).
 6. Local real run to a scratch file; read two deep-dives for quality and length (<= 3500 chars, ASCII).
 7. One `review-adversarial` pass via `~/.claude/skills/delegate`; fix valid findings.

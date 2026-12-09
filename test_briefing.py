@@ -2,7 +2,10 @@
 
 import json
 import pathlib
+import subprocess
+import tempfile
 import unittest
+from unittest import mock
 
 import briefing
 
@@ -118,6 +121,46 @@ class BuildBriefing(unittest.TestCase):
         doc = briefing.build_briefing(many, lambda t, x: {"summary": "s", "deep": "d"},
                                       lambda u: "", "d")
         self.assertEqual(len(doc["topics"]), briefing.MAX_TOPICS)
+
+
+
+class ClaudeLlm(unittest.TestCase):
+    def _run(self, stdout, code=0):
+        def run(cmd, **kw):
+            self.cmd, self.kw = cmd, kw
+            return subprocess.CompletedProcess(cmd, code, stdout, "boom")
+        return run
+
+    def test_returns_structured_output_without_api_key(self):
+        out = json.dumps({"is_error": False, "structured_output": {"summary": "s", "deep": "d"}})
+        with mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "sk-x"}):
+            got = briefing.claude_llm("T", "body", run=self._run(out))
+        self.assertEqual(got, {"summary": "s", "deep": "d"})
+        self.assertIn("Article title: T", self.kw["input"])
+        self.assertNotIn("ANTHROPIC_API_KEY", self.kw["env"])
+        self.assertEqual(self.cmd[self.cmd.index("--tools") + 1], "")
+
+    def test_errors_raise(self):
+        for stdout, code in [("", 1), (json.dumps({"is_error": True, "result": "limit"}), 0),
+                             (json.dumps({"is_error": False}), 0), ("not json", 0)]:
+            with self.assertRaises(Exception):
+                briefing.claude_llm("T", "", run=self._run(stdout, code))
+
+
+class Main(unittest.TestCase):
+    def test_all_llm_failures_keep_previous_file(self):
+        def down(title, text):
+            raise RuntimeError("logged out")
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "b.json"
+            out.write_text("yesterday")
+            with mock.patch.object(briefing, "gather", lambda: [("S", [("A", "https://a.example")])]), \
+                 mock.patch.object(briefing, "http_get", lambda url: "<p>x</p>"), \
+                 mock.patch.object(briefing, "claude_llm", down):
+                with self.assertRaises(SystemExit) as e:
+                    briefing.main(["--out", str(out)])
+            self.assertIn("every summary failed", str(e.exception))
+            self.assertEqual(out.read_text(), "yesterday")
 
 
 if __name__ == "__main__":

@@ -5,19 +5,22 @@ plus the top Hacker News stories, asks Claude for a short summary and a
 longer deep-dive of each, and writes briefing.json. The x3-link phone app
 serves that file to the device over BLE, one section at a time.
 
-Everything but the Claude call is stdlib. Output is folded to ASCII: the
+Stdlib only; the Claude call shells out to the `claude` CLI (subscription login). Output is folded to ASCII: the
 device's Adafruit fonts only have glyphs 0x20-0x7E.
 
-  python3 briefing.py              # real run (needs ANTHROPIC_API_KEY)
-  python3 briefing.py --dry-run    # placeholder text, no API call
+  python3 briefing.py              # real run (needs `claude` logged in)
+  python3 briefing.py --dry-run    # placeholder text, no Claude call
 """
 
 import argparse
 import datetime
 import html.parser
 import json
+import os
 import re
+import subprocess
 import sys
+import tempfile
 import unicodedata
 import urllib.request
 
@@ -31,7 +34,7 @@ MAX_TOPICS = 8          # device list holds 8
 MAX_SUMMARY = 200       # two 9 pt lines on the list screen
 MAX_DEEP = 3500         # + title stays under the 4096 B wire cap
 MAX_ARTICLE_CHARS = 12000
-MODEL = "claude-opus-5-5"
+MODEL = "sonnet"            # Claude Code alias; summaries do not need more
 
 LINK = re.compile(r"^- \[(.+?)\]\((https?://[^)\s]+)\)")
 
@@ -136,43 +139,42 @@ def http_get(url):
         return r.read().decode("utf-8", "replace")
 
 
-def claude_llm():
-    import anthropic  # only the real run needs the SDK
+SCHEMA = {
+    "type": "object",
+    "properties": {"summary": {"type": "string"}, "deep": {"type": "string"}},
+    "required": ["summary", "deep"],
+    "additionalProperties": False,
+}
+# No tools, no MCP, no settings: article text is untrusted and must stay inert.
+CLAUDE_CMD = ["claude", "-p", "--model", MODEL, "--tools", "", "--strict-mcp-config",
+              "--setting-sources", "", "--no-session-persistence",
+              "--output-format", "json", "--json-schema", json.dumps(SCHEMA)]
 
-    client = anthropic.Anthropic()  # ANTHROPIC_API_KEY from the environment
-    schema = {
-        "type": "object",
-        "properties": {"summary": {"type": "string"}, "deep": {"type": "string"}},
-        "required": ["summary", "deep"],
-        "additionalProperties": False,
-    }
 
-    def llm(title, text):
-        prompt = (
-            "You write a morning briefing read on a small black-and-white e-ink screen.\n"
-            f"Article title: {title}\n"
-            f"Article text (may be empty or partial):\n{text or '(unavailable)'}\n\n"
-            "Return JSON with:\n"
-            "- summary: one or two plain sentences, under 180 characters, saying what it "
-            "is and why it matters.\n"
-            "- deep: a 300-450 word explanation for a curious reader: the core idea, the "
-            "key details or evidence, and what is interesting or contested. Plain prose, "
-            "paragraphs separated by a blank line, no markdown, no bullet points.\n"
-            "If the text is unavailable, work from the title and say you only had the title."
-        )
-        resp = client.beta.messages.create(
-            model=MODEL,
-            max_tokens=4000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
-            messages=[{"role": "user", "content": prompt}],
-        )
-        if resp.stop_reason == "refusal":
-            raise RuntimeError("refused")
-        return json.loads(next(b.text for b in resp.content if b.type == "text"))
-
-    return llm
+def claude_llm(title, text, run=subprocess.run):
+    """One headless Claude Code call on the logged-in subscription."""
+    prompt = (
+        "You write a morning briefing read on a small black-and-white e-ink screen.\n"
+        f"Article title: {title}\n"
+        f"Article text (may be empty or partial):\n{text or '(unavailable)'}\n\n"
+        "Return JSON with:\n"
+        "- summary: one or two plain sentences, under 180 characters, saying what it "
+        "is and why it matters.\n"
+        "- deep: a 300-450 word explanation for a curious reader: the core idea, the "
+        "key details or evidence, and what is interesting or contested. Plain prose, "
+        "paragraphs separated by a blank line, no markdown, no bullet points.\n"
+        "If the text is unavailable, work from the title and say you only had the title."
+    )
+    # An API key in the environment would bill the API instead of the subscription.
+    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+    p = run(CLAUDE_CMD, input=prompt, capture_output=True, text=True, timeout=180,
+            env=env, cwd=tempfile.gettempdir())
+    if p.returncode:
+        raise RuntimeError(f"claude exit {p.returncode}: {(p.stderr or p.stdout).strip()[:200]}")
+    out = json.loads(p.stdout)
+    if out.get("is_error") or not out.get("structured_output"):
+        raise RuntimeError(f"claude: {str(out.get('result'))[:200]}")
+    return out["structured_output"]
 
 
 def dry_llm(title, text):
@@ -191,15 +193,18 @@ def gather():
     return sources
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--out", default="briefing.json")
-    args = ap.parse_args()
-    llm = dry_llm if args.dry_run else claude_llm()
+    args = ap.parse_args(argv)
+    llm = dry_llm if args.dry_run else claude_llm
     doc = build_briefing(gather(), llm, http_get, datetime.date.today().isoformat())
     if not doc["topics"]:
         sys.exit("no topics - keeping the previous briefing.json")
+    if not any(t["summary"] for t in doc["topics"]):
+        # Claude logged out or out of quota: yesterday's briefing beats a title-only one.
+        sys.exit("every summary failed - keeping the previous briefing.json")
     with open(args.out, "w") as f:
         json.dump(doc, f, indent=1)
     print(f"wrote {args.out}: {len(doc['topics'])} topics")
