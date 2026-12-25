@@ -30,6 +30,8 @@ Full end-to-end verify command: see PLAN.md. Plan/progress: PLAN.md, PROGRESS.md
 - `run.sh` publishes only when the checkout equals `origin/main`, and commits `briefing.json` alone.
 - `claude_llm` strips `ANTHROPIC_API_KEY` from the child env so a stray key never bills the API.
 - raw.githubusercontent.com caches about 5 minutes; x3-link caches 1 hour.
+- On failure `run.sh` posts one `stuck` line to Slack through `../ai-hq/hq`, once a day at most
+  (stamp: `.git/stuck-alert`). To test the alert again the same day, delete the stamp.
 - launchd log: `~/Library/Logs/x3-briefing.log`. Agent label: `work.guccione.x3-briefing`.
 
 ## Do not

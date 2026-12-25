@@ -1,5 +1,6 @@
 """Checks run.sh's git logic in throwaway repos (no network, no Claude). Run: python3 -m unittest test_run"""
 
+import os
 import pathlib
 import shutil
 import subprocess
@@ -34,6 +35,16 @@ class RunSh(unittest.TestCase):
         self.git("add", ".")
         self.git("commit", "-q", "-m", "init")
         self.git("push", "-q", "-u", "origin", "main")
+        self.hq = self.root / "hq"
+        self.fake_hq(0)
+
+    def fake_hq(self, code):
+        self.hq.write_text(f'#!/bin/sh\necho "$@" >> "{self.root}/alerts"\nexit {code}\n')
+        self.hq.chmod(0o755)
+
+    def alerts(self):
+        path = self.root / "alerts"
+        return path.read_text().splitlines() if path.exists() else []
 
     def git(self, *args):
         return subprocess.run(["git", *args], cwd=self.repo, check=True,
@@ -45,7 +56,8 @@ class RunSh(unittest.TestCase):
         path.chmod(0o755)
 
     def run_sh(self):
-        return subprocess.run(["./run.sh"], cwd=self.repo, capture_output=True, text=True)
+        return subprocess.run(["./run.sh"], cwd=self.repo, capture_output=True, text=True,
+                              env={**os.environ, "HQ": str(self.hq)})
 
     def assert_published(self, result):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -71,6 +83,32 @@ class RunSh(unittest.TestCase):
         self.git("commit", "-q", "-am", "landed")
         self.git("push", "-q")
         self.git("reset", "-q", "HEAD~1")
+        self.assert_published(self.run_sh())
+
+        self.assertEqual(self.alerts(), [])  # success never alerts
+
+    def test_failure_alerts_once_a_day(self):
+        self.hook(REJECTED)
+        for _ in range(2):
+            self.assertEqual(self.run_sh().returncode, 1)
+        self.assertEqual(len(self.alerts()), 1)
+        self.assertRegex(self.alerts()[0], r"^stuck x3-briefing .*exit 1.* --as Briefing$")
+        (self.repo / ".git/stuck-alert").write_text("2000-01-01\n")  # a new day
+        self.run_sh()
+        self.assertEqual(len(self.alerts()), 2)
+
+    def test_slack_failure_keeps_the_exit_code_and_next_run_publishes(self):
+        (self.repo / "briefing.py").write_text("import sys\nsys.exit(3)\n")
+        self.git("commit", "-q", "-am", "break")
+        self.git("push", "-q")
+        self.fake_hq(1)
+        self.assertEqual(self.run_sh().returncode, 3)
+        self.hq.unlink()
+        (self.repo / ".git/stuck-alert").unlink()
+        self.assertEqual(self.run_sh().returncode, 3)
+        (self.repo / "briefing.py").write_text("open('briefing.json', 'w').write('fixed')\n")
+        self.git("commit", "-q", "-am", "fix")
+        self.git("push", "-q")
         self.assert_published(self.run_sh())
 
 

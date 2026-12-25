@@ -4,6 +4,21 @@
 set -eu
 cd "$(dirname "$0")"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+HQ="${HQ:-/Users/fabrizioguccione/Projects/ai-hq/hq}"
+# On failure, say so in Slack, at most once a day (the day is stamped first, so a
+# failed or slow post is not retried). The exit code stays the job's own, whatever Slack does.
+alert() {
+  code=$?
+  set +e
+  [ "$code" -eq 0 ] && exit 0
+  today=$(date +%F)
+  if [ "$(cat .git/stuck-alert 2>/dev/null)" != "$today" ] && echo "$today" > .git/stuck-alert; then
+    "$HQ" stuck x3-briefing "Today's briefing failed (exit $code), the last one stays up. Log: ~/Library/Logs/x3-briefing.log" --as Briefing ||
+      echo "Slack alert failed too"
+  fi
+  exit "$code"
+}
+trap alert EXIT
 echo "== $(date)"
 # main is public. Publish only when this checkout IS origin/main: a leftover
 # feature branch or unpushed local commits must never ride along with the push.
